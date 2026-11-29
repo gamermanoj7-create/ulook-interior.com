@@ -3032,6 +3032,606 @@ footer .ulook-social-icon.google-icon img{width:60px!important;height:60px!impor
 
 <div class="marq"><div><span>Choose Quality, Not Quantity</span><span>✦</span><span>Thoughtful Design</span><span>✦</span><span>Timeless Interiors</span><span>✦</span><span>Detail-led Craft</span><span>✦</span><span>Choose Quality, Not Quantity</span><span>✦</span><span>Thoughtful Design</span><span>✦</span><span>Timeless Interiors</span><span>✦</span><span>Detail-led Craft</span><span>✦</span><span>Choose Quality, Not Quantity</span><span>✦</span><span>Thoughtful Design</span><span>✦</span><span>Timeless Interiors</span><span>✦</span><span>Detail-led Craft</span><span>✦</span><span>Choose Quality, Not Quantity</span><span>✦</span><span>Thoughtful Design</span><span>✦</span><span>Timeless Interiors</span><span>✦</span><span>Detail-led Craft</span><span>✦</span></div></div>
 
+
+
+<!-- ULOOQ 15-PAGE BOOK SWIPE SECTION START -->
+<section id="ulooq-book-showcase" aria-label="ULOOK Interior digital project book">
+<style>
+
+/* ULOOK BOOK CLEAN CONTROLLER V8 — one layout, one state */
+#ulooq-book-showcase{
+  --ub-ink:#17352b;
+  --ub-blue:#78d8f2;
+  --ub-paper:#fffdf8;
+  position:relative;
+  isolation:isolate;
+  display:block;
+  width:100%;
+  padding:clamp(26px,5vw,54px) 0 42px;
+  overflow:visible;
+  color:#f5f0e5;
+  background:radial-gradient(ellipse at 50% 8%,#244b3a 0%,#173326 58%,#10231b 100%);
+}
+#ulooq-book-showcase,
+#ulooq-book-showcase *{box-sizing:border-box}
+#ulooq-book-showcase .ub-intro{
+  display:block;
+  width:min(900px,92%);
+  margin:0 auto 24px;
+  padding:0 8px;
+  text-align:center;
+}
+#ulooq-book-showcase .ub-kicker{
+  margin:0 0 12px;
+  color:#bcefff;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.22em;
+  line-height:1.5;
+}
+#ulooq-book-showcase .ub-intro h2{
+  margin:0 0 12px;
+  color:var(--ub-blue);
+  font-size:clamp(30px,7vw,54px);
+  font-weight:800;
+  line-height:1.08;
+  text-shadow:0 3px 18px #0005;
+}
+#ulooq-book-showcase .ub-intro h2 em{
+  color:#a7eaff;
+  font-style:normal;
+}
+#ulooq-book-showcase .ub-intro p:last-child{
+  margin:0;
+  color:#e8eee9;
+  font-size:clamp(14px,3.5vw,18px);
+  line-height:1.55;
+}
+/* Remove the old oversized instruction card if a previous patch inserted it. */
+#ulooq-book-showcase .ub-howto{display:none!important}
+
+/* Simple document flow: the cover occupies space only while closed.
+   The reader occupies space only while open. No overlapping grid rows. */
+#ulooq-book-showcase .ub-stage{
+  position:relative;
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  margin:0 auto;
+  padding:0;
+  overflow:visible;
+  perspective:1800px;
+  transform-style:preserve-3d;
+}
+#ulooq-book-showcase .ub-cover{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:min(78vw,330px);
+  max-width:88vw;
+  aspect-ratio:.72 / 1;
+  margin:0 auto;
+  padding:clamp(22px,5vw,34px);
+  overflow:hidden;
+  border:0;
+  border-radius:5px 15px 15px 5px;
+  color:#fff7e7;
+  text-align:center;
+  background:linear-gradient(112deg,#0d2119 0%,#1d4935 48%,#10281e 100%);
+  box-shadow:
+    inset 9px 0 15px #0008,
+    inset -3px 0 9px #ffffff12,
+    8px 13px 22px #0005,
+    0 28px 55px #0007;
+  transform:perspective(1400px) rotateY(-7deg);
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+#ulooq-book-showcase .ub-cover:before{display:none!important;content:none!important}
+#ulooq-book-showcase .ub-cover:after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:15px;
+  width:5px;
+  background:linear-gradient(90deg,#071811,#315847 48%,#0a1c15);
+  box-shadow:2px 0 5px #0004;
+  pointer-events:none;
+}
+#ulooq-book-showcase .ub-cover-brand{
+  margin:0 0 18px;
+  color:#d8f4e9;
+  font-family:Georgia,serif;
+  font-size:clamp(21px,5.5vw,31px);
+  letter-spacing:.07em;
+  line-height:1.2;
+}
+#ulooq-book-showcase .ub-cover-rule{
+  width:58%;
+  height:1px;
+  margin:3px auto 23px;
+  background:linear-gradient(90deg,transparent,#78d8f2aa,transparent);
+}
+#ulooq-book-showcase .ub-cover-title{
+  margin:0 0 13px;
+  color:#fff4d7;
+  font-family:Georgia,serif;
+  font-size:clamp(31px,7.3vw,43px);
+  line-height:1.08;
+  letter-spacing:.025em;
+}
+#ulooq-book-showcase .ub-cover-sub{
+  margin:0 0 28px;
+  color:#d5e8dc;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.17em;
+}
+#ulooq-book-showcase .ub-open{
+  position:relative;
+  z-index:2;
+  min-height:48px;
+  padding:13px 27px;
+  border:1px solid #f0d9a7;
+  border-radius:999px;
+  color:#173326;
+  background:linear-gradient(135deg,#f4e3b8,#c7a66a);
+  box-shadow:0 8px 22px #0005;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.12em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#ulooq-book-showcase .ub-open:active{transform:scale(.97)}
+
+/* Reader is hidden completely until opened. */
+#ulooq-book-showcase .ub-reader{
+  display:none;
+  position:relative;
+  width:100%;
+  min-width:0;
+  height:auto;
+  margin:0;
+  padding:0 0 18px;
+  animation:none;
+}
+#ulooq-book-showcase.is-opening .ub-reader,
+#ulooq-book-showcase.is-open .ub-reader{display:block}
+#ulooq-book-showcase.is-open .ub-cover{display:none}
+
+/* The cover swings over the reader while the reader already defines layout height. */
+#ulooq-book-showcase.is-opening .ub-cover{
+  position:absolute;
+  z-index:5;
+  top:0;
+  left:50%;
+  margin:0;
+  animation:ubV8CoverOpen .72s cubic-bezier(.2,.72,.18,1) both;
+}
+#ulooq-book-showcase.is-opening .ub-reader{animation:ubV8ReaderReveal .48s ease .12s both}
+@keyframes ubV8CoverOpen{
+  0%{transform:translateX(-50%) perspective(1400px) rotateY(-7deg);opacity:1}
+  45%{transform:translateX(-50%) perspective(1400px) rotateY(-62deg);opacity:1}
+  100%{transform:translateX(-50%) perspective(1400px) rotateY(-112deg);opacity:0}
+}
+@keyframes ubV8ReaderReveal{
+  from{opacity:.15;filter:brightness(.9)}
+  to{opacity:1;filter:brightness(1)}
+}
+#ulooq-book-showcase .ub-reader-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:min(96vw,820px);
+  min-height:48px;
+  margin:0 auto 10px;
+  padding:8px 12px;
+  border:1px solid #78d8f277;
+  border-radius:13px;
+  color:#eafaff;
+  background:linear-gradient(115deg,#15392d,#214b3a);
+  box-shadow:0 8px 20px #0003;
+}
+#ulooq-book-showcase .ub-count{
+  flex:0 0 auto;
+  color:#8de5fa;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.13em;
+  font-variant-numeric:tabular-nums;
+}
+#ulooq-book-showcase .ub-hint{
+  max-width:68%;
+  color:#f2fbff;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:.07em;
+  text-align:right;
+}
+#ulooq-book-showcase .ub-book{
+  position:relative;
+  width:min(96vw,820px);
+  max-width:96vw;
+  height:auto;
+  margin:0 auto;
+  padding:3px;
+  overflow:visible;
+  border:0;
+  border-radius:5px;
+  background:linear-gradient(90deg,#d8d3c8 0%,#fffdf8 2%,#fffdf8 98%,#d8d3c8 100%);
+  box-shadow:0 18px 42px #0004, inset 0 0 0 1px #243b2b12;
+}
+#ulooq-book-showcase .ub-page-window{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  overscroll-behavior:auto;
+  touch-action:pan-y pinch-zoom;
+  -webkit-overflow-scrolling:touch;
+}
+#ulooq-book-showcase .ub-page{
+  display:none;
+  width:100%;
+  max-width:100%;
+  margin:0;
+  overflow:visible;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+#ulooq-book-showcase .ub-page.active{
+  display:block;
+  animation:ubV8PageTurn .48s cubic-bezier(.2,.72,.18,1) both;
+}
+#ulooq-book-showcase .ub-page img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  margin:0;
+  object-fit:contain;
+  background:#fff;
+}
+@keyframes ubV8PageTurn{
+  0%{opacity:.55;transform:perspective(1300px) rotateY(-12deg) translateX(5px);filter:brightness(.94)}
+  65%{opacity:1;transform:perspective(1300px) rotateY(2deg);filter:brightness(1.01)}
+  100%{opacity:1;transform:perspective(1300px) rotateY(0);filter:brightness(1)}
+}
+#ulooq-book-showcase .ub-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin:14px auto 0;
+  padding:0 0 8px;
+}
+#ulooq-book-showcase .ub-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:50px;
+  min-width:50px;
+  height:50px;
+  min-height:50px;
+  border:1px solid #78d8f2;
+  border-radius:50%;
+  color:#dff8ff;
+  background:linear-gradient(145deg,#234b3b,#10281e);
+  box-shadow:0 6px 16px #0003;
+  font-size:25px;
+  cursor:pointer;
+}
+#ulooq-book-showcase .ub-btn:disabled{opacity:.35;cursor:not-allowed}
+#ulooq-book-showcase .ub-zoom,
+#ulooq-book-showcase .ub-close{display:none!important}
+
+/* Keep normal page scrolling and remove fixed contact bubbles only while reading. */
+html,body{overscroll-behavior-y:auto}
+body.ub-book-reading{overflow-x:hidden}
+body.ub-book-reading #ulook-contact-buttons-clean,
+body.ub-book-reading #ulook-floating-icons-v2,
+body.ub-book-reading a.callfab,
+body.ub-book-reading a.wa{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+#ulooq-book-showcase.is-open,
+#ulooq-book-showcase.is-opening{
+  min-height:0;
+  height:auto;
+  padding:12px 0 18px;
+  overflow:visible;
+}
+#ulooq-book-showcase.is-open .ub-intro,
+#ulooq-book-showcase.is-opening .ub-intro{display:none}
+#ulooq-book-showcase.is-open .ub-stage,
+#ulooq-book-showcase.is-opening .ub-stage{
+  display:block;
+  min-height:0;
+  height:auto;
+  padding:0;
+  overflow:visible;
+}
+#ulooq-book-showcase.is-open .ub-reader-top,
+#ulooq-book-showcase.is-opening .ub-reader-top{width:min(96vw,820px)}
+@media(min-width:760px){
+  #ulooq-book-showcase .ub-cover{width:350px}
+  #ulooq-book-showcase .ub-book{width:min(94vw,820px)}
+  #ulooq-book-showcase .ub-reader-top{width:min(94vw,820px)}
+}
+@media(max-width:600px){
+  #ulooq-book-showcase{padding:24px 0 30px}
+  #ulooq-book-showcase .ub-intro{margin-bottom:20px}
+  #ulooq-book-showcase .ub-cover{width:min(78vw,310px);padding:22px}
+  #ulooq-book-showcase .ub-cover-brand{font-size:clamp(20px,5.3vw,27px)}
+  #ulooq-book-showcase .ub-cover-title{font-size:clamp(29px,7.2vw,38px)}
+  #ulooq-book-showcase .ub-reader-top{width:96vw;min-height:44px;margin-bottom:8px;padding:7px 9px}
+  #ulooq-book-showcase .ub-count{font-size:12px}
+  #ulooq-book-showcase .ub-hint{font-size:9px;letter-spacing:.035em}
+  #ulooq-book-showcase .ub-book{width:98vw;max-width:98vw;padding:2px}
+  #ulooq-book-showcase .ub-controls{gap:22px;margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #ulooq-book-showcase *,
+  #ulooq-book-showcase *:before,
+  #ulooq-book-showcase *:after{animation:none!important;transition:none!important}
+}
+/* END ULOOK BOOK CLEAN CONTROLLER V8 */
+
+
+
+/* ULOOK COVER TYPOGRAPHY FIX V9 START */
+/* Keep the resting cover front face flat so text is not perspective-softened; opening animation remains enabled. */
+#ulooq-book-showcase:not(.is-opening) .ub-cover{
+  transform:none!important;
+  filter:none!important;
+  opacity:1!important;
+  text-rendering:geometricPrecision;
+  -webkit-font-smoothing:antialiased;
+  backface-visibility:visible!important;
+  box-shadow:
+    inset 8px 0 13px rgba(0,0,0,.42),
+    inset -2px 0 0 rgba(255,255,255,.12),
+    0 20px 42px rgba(0,0,0,.42),
+    0 34px 60px rgba(0,0,0,.22)!important;
+}
+#ulooq-book-showcase .ub-cover h3.ub-cover-title{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  color:#FFF0CF!important;
+  -webkit-text-fill-color:#FFF0CF!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(34px,8vw,48px)!important;
+  font-weight:700!important;
+  line-height:1.08!important;
+  letter-spacing:.025em!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.35),0 5px 14px rgba(0,0,0,.4)!important;
+  text-rendering:geometricPrecision!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+#ulooq-book-showcase .ub-cover p.ub-cover-sub{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  color:#AEEBFF!important;
+  -webkit-text-fill-color:#AEEBFF!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(12px,3.1vw,15px)!important;
+  font-weight:800!important;
+  line-height:1.5!important;
+  letter-spacing:.13em!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.55)!important;
+  text-rendering:geometricPrecision!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+#ulooq-book-showcase .ub-cover .ub-cover-brand{
+  color:#DDF7FF!important;
+  -webkit-text-fill-color:#DDF7FF!important;
+  opacity:1!important;
+  filter:none!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.4)!important;
+}
+#ulooq-book-showcase .ub-cover .ub-cover-rule{
+  background:linear-gradient(90deg,transparent,#9DE8FF,transparent)!important;
+  opacity:.9!important;
+}
+/* Preserve luxury button styling and remove the old cyan focus halo. */
+#ulooq-book-showcase .ub-cover button.ub-open{
+  outline:none!important;
+  border:1px solid #EAD6A8!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.35)!important;
+}
+#ulooq-book-showcase .ub-cover button.ub-open:focus,
+#ulooq-book-showcase .ub-cover button.ub-open:focus-visible{
+  outline:2px solid #AEEBFF!important;
+  outline-offset:3px!important;
+}
+/* V9 text rendering fix END */
+
+</style>
+<div class="ub-intro">
+  <p class="ub-kicker">THE ULOOK INTERIOR PROJECT BOOK</p>
+  <h2>Ideas shaped into <em>beautiful spaces.</em></h2>
+  <p>Discover our complete interior project execution guide.</p>
+</div>
+<div class="ub-stage">
+  <div class="ub-cover">
+    <div class="ub-cover-brand">ULOOK INTERIOR</div>
+    <div class="ub-cover-rule"></div>
+    <h3 class="ub-cover-title">THE PROJECT<br>BOOK</h3>
+    <p class="ub-cover-sub">DESIGN · CRAFT · DETAIL</p>
+    <button class="ub-open" type="button" data-ub-open>OPEN BOOK</button>
+  </div>
+  <div class="ub-reader">
+    <div class="ub-reader-top"><span class="ub-count" data-ub-count>01 / 15</span><span class="ub-hint">SWIPE OR TURN THE PAGE</span></div>
+    <div class="ub-book">
+      <div class="ub-page-window" data-ub-window>
+        <figure class="ub-page active"><img src="assets/ulooq-book-pages/page-01.jpg" alt="ULOOK Interior project book page 1 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-02.jpg" alt="ULOOK Interior project book page 2 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-03.jpg" alt="ULOOK Interior project book page 3 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-04.jpg" alt="ULOOK Interior project book page 4 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-05.jpg" alt="ULOOK Interior project book page 5 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-06.jpg" alt="ULOOK Interior project book page 6 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-07.jpg" alt="ULOOK Interior project book page 7 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-08.jpg" alt="ULOOK Interior project book page 8 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-09.jpg" alt="ULOOK Interior project book page 9 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-10.jpg" alt="ULOOK Interior project book page 10 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-11.jpg" alt="ULOOK Interior project book page 11 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-12.jpg" alt="ULOOK Interior project book page 12 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-13.jpg" alt="ULOOK Interior project book page 13 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-14.jpg" alt="ULOOK Interior project book page 14 of 15" loading="lazy" decoding="async"></figure>
+        <figure class="ub-page"><img src="assets/ulooq-book-pages/page-15.jpg" alt="ULOOK Interior project book page 15 of 15" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+    <div class="ub-controls">
+      <button class="ub-btn" type="button" data-ub-prev aria-label="Previous page">‹</button>
+      <button class="ub-btn ub-zoom" type="button" data-ub-zoom>ZOOM PAGE</button>
+      <button class="ub-btn" type="button" data-ub-next aria-label="Next page">›</button>
+    </div>
+    <button class="ub-close" type="button" data-ub-close>Close book</button>
+  </div>
+</div>
+
+
+
+
+
+<script>
+(()=>{
+  'use strict';
+  const root=document.getElementById('ulooq-book-showcase');
+  if(!root || root.dataset.bookControllerV8==='1') return;
+  root.dataset.bookControllerV8='1';
+
+  const pages=Array.from(root.querySelectorAll('.ub-page'));
+  const win=root.querySelector('[data-ub-window]');
+  const count=root.querySelector('[data-ub-count]');
+  const prev=root.querySelector('[data-ub-prev]');
+  const next=root.querySelector('[data-ub-next]');
+  const open=root.querySelector('[data-ub-open]');
+  if(pages.length!==15 || !win || !count || !prev || !next || !open){
+    console.error('ULOOK Book V8: required book elements missing; expected 15 pages.');
+    return;
+  }
+
+  let index=0;
+  let openingTimer=null;
+  let historyEntry=false;
+  let touchX=0, touchY=0;
+
+  const setContactsHidden=hidden=>{
+    ['ulook-contact-buttons-clean','ulook-floating-icons-v2'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.style.setProperty('display',hidden?'none':'','important');
+    });
+  };
+
+  const renderPage=n=>{
+    index=Math.max(0,Math.min(pages.length-1,n));
+    pages.forEach((page,i)=>page.classList.toggle('active',i===index));
+    count.textContent=String(index+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+    prev.disabled=index===0;
+    next.disabled=false;
+    next.textContent=index===pages.length-1?'↻':'›';
+    next.setAttribute('aria-label',index===pages.length-1?'Return to cover':'Next page');
+    const hint=root.querySelector('.ub-hint');
+    if(hint) hint.textContent=index===pages.length-1?'END OF BOOK • TAP NEXT TO RETURN':'SWIPE OR USE ARROWS TO TURN PAGES';
+    win.scrollTop=0;
+    win.scrollLeft=0;
+  };
+
+  const closeReader=(fromPopState=false)=>{
+    clearTimeout(openingTimer);
+    root.classList.remove('is-opening','is-open');
+    document.body.classList.remove('ub-book-reading');
+    setContactsHidden(false);
+    renderPage(0);
+    if(historyEntry && !fromPopState){
+      historyEntry=false;
+      try{history.back()}catch(e){}
+    }else{
+      historyEntry=false;
+    }
+  };
+
+  const openReader=()=>{
+    if(root.classList.contains('is-open') || root.classList.contains('is-opening')) return;
+    renderPage(0);
+    root.classList.add('is-opening');
+    document.body.classList.add('ub-book-reading');
+    setContactsHidden(true);
+    try{
+      history.pushState({...(history.state||{}),ulookBookReaderV8:true},'',location.href);
+      historyEntry=true;
+    }catch(e){historyEntry=false}
+    openingTimer=setTimeout(()=>{
+      root.classList.remove('is-opening');
+      root.classList.add('is-open');
+      setContactsHidden(true);
+    },740);
+  };
+
+  open.addEventListener('click',openReader);
+  prev.addEventListener('click',()=>renderPage(index-1));
+  next.addEventListener('click',()=>{
+    if(index===pages.length-1) closeReader();
+    else renderPage(index+1);
+  });
+
+  win.addEventListener('touchstart',e=>{
+    if(!e.touches || !e.touches.length) return;
+    touchX=e.touches[0].clientX;
+    touchY=e.touches[0].clientY;
+  },{passive:true});
+  win.addEventListener('touchend',e=>{
+    if(!root.classList.contains('is-open') || !e.changedTouches || !e.changedTouches.length) return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    const dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){
+      if(dx<0){
+        if(index===pages.length-1) closeReader();
+        else renderPage(index+1);
+      }else renderPage(index-1);
+    }
+  },{passive:true});
+
+  document.addEventListener('keydown',e=>{
+    if(!root.classList.contains('is-open') && !root.classList.contains('is-opening')) return;
+    if(e.key==='ArrowRight') renderPage(index+1);
+    if(e.key==='ArrowLeft') renderPage(index-1);
+    if(e.key==='Escape') closeReader();
+  });
+
+  window.addEventListener('popstate',()=>{
+    if(historyEntry || root.classList.contains('is-open') || root.classList.contains('is-opening')){
+      closeReader(true);
+    }
+  });
+
+  renderPage(0);
+})();
+</script>
+
+</section>
+<!-- ULOOQ 15-PAGE BOOK SWIPE SECTION END -->
+
 <!-- 3D HOUSE (photo): tilts in 3D, you scroll up to the door and walk inside -->
 <section class="as hz" id="build" aria-label="Walk into a finished home">
   <div class="as-st hz-st" id="bdSt">
