@@ -80,7 +80,13 @@
   style.textContent += `
     #ulook-contact-buttons-clean a:last-child {
       position: relative !important;
-      top: -12px !important;
+      top: 0 !important;
+    }
+
+    #ulook-contact-buttons-clean a img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: fill !important;
     }
     #ulook-contact-buttons-clean.is-scrolling {
       opacity: 0 !important;
