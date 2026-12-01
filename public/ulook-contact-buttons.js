@@ -80,7 +80,7 @@
   style.textContent += `
     #ulook-contact-buttons-clean a:last-child {
       position: relative !important;
-      top: -4px !important;
+      top: -8px !important;
     }
 
     #ulook-contact-buttons-clean a img {
