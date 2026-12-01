@@ -86,7 +86,12 @@
     #ulook-contact-buttons-clean a img {
       width: 100% !important;
       height: 100% !important;
-      object-fit: fill !important;
+      object-fit: contain !important;
+    }
+
+    #ulook-contact-buttons-clean a:first-child img {
+      transform: scale(1.295) !important;
+      transform-origin: center center !important;
     }
     #ulook-contact-buttons-clean.is-scrolling {
       opacity: 0 !important;
