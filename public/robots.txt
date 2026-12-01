@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ulook.in/sitemap.xml
+Sitemap: https://ulooq.in/sitemap.xml
