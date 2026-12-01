@@ -1,4 +1,4 @@
-/* ULOOK Interior — clean floating Call and WhatsApp buttons */
+/* UlooQ interior — clean floating Call and WhatsApp buttons */
 (() => {
   "use strict";
 
@@ -93,7 +93,7 @@
 
   const box = document.createElement("div");
   box.id = "ulook-contact-buttons-clean";
-  box.setAttribute("aria-label", "Contact ULOOK Interior");
+  box.setAttribute("aria-label", "Contact UlooQ interior");
 
   function addButton(href, image, label, newTab) {
     const a = document.createElement("a");
@@ -118,14 +118,14 @@
   addButton(
     "tel:" + PHONE,
     "assets/call-original.svg",
-    "Call ULOOK Interior",
+    "Call UlooQ interior",
     false
   );
 
   addButton(
     WA_URL,
     "assets/whatsapp-original.svg",
-    "Chat with ULOOK Interior on WhatsApp",
+    "Chat with UlooQ interior on WhatsApp",
     true
   );
 

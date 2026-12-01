@@ -1,4 +1,4 @@
-/* ULOOK Interior floating contact buttons — isolated transparent v2 */
+/* UlooQ interior floating contact buttons — isolated transparent v2 */
 (function () {
   'use strict';
   if (window.__ulookFloatingIconsV2) return;
@@ -54,9 +54,9 @@
 
     var container = document.createElement('div');
     container.id = 'ulook-floating-icons-v2';
-    container.setAttribute('aria-label', 'Contact ULOOK Interior');
-    addButton(container, CALL_URL, CALL_IMAGE, 'Call ULOOK Interior', 'ulook-float-v2-call', false);
-    addButton(container, WA_URL, WA_IMAGE, 'Chat with ULOOK Interior on WhatsApp', 'ulook-float-v2-whatsapp', true);
+    container.setAttribute('aria-label', 'Contact UlooQ interior');
+    addButton(container, CALL_URL, CALL_IMAGE, 'Call UlooQ interior', 'ulook-float-v2-call', false);
+    addButton(container, WA_URL, WA_IMAGE, 'Chat with UlooQ interior on WhatsApp', 'ulook-float-v2-whatsapp', true);
     document.body.appendChild(container);
 
     // Hide floating contact buttons while the service photo gallery is open.

@@ -1,4 +1,4 @@
-ULOOK Interior – Footer Social Icons
+UlooQ interior – Footer Social Icons
 =====================================
 Optimized transparent WebP assets from the images supplied in this chat.
 
