@@ -117,14 +117,14 @@
 
   addButton(
     "tel:" + PHONE,
-    "assets/call-original.svg",
+    "assets/contact-new/call.png",
     "Call UlooQ interior",
     false
   );
 
   addButton(
     WA_URL,
-    "assets/whatsapp-original.svg",
+    "assets/contact-new/whatsapp.png",
     "Chat with UlooQ interior on WhatsApp",
     true
   );
