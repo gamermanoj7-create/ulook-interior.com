@@ -4119,12 +4119,12 @@ body.ub-book-reading a.wa{
 <!-- CATEGORIES -->
 <section class="cp" id="compare"><div class="wrap">
   <div class="head"><div><div class="kicker">Project transformation</div><h2>Design <em>&amp;</em> finished</h2></div><span class="link" style="border:0;color:var(--muted)">Drag to compare examples</span></div>
-  <div class="cp-box" id="cpBox" style="--x:0%">
+  <div class="cp-box" id="cpBox" style="--x:50%">
     <img class="cp-final" src="assets/services/design-2d-3d/2d-3d-design-06.webp" alt="Black and white interior design" id="cpFinal" loading="eager" decoding="async">
     <div class="cp-3d"><img class="cp-d" src="assets/services/design-2d-3d/2d-3d-design-06.webp" alt="Full colour interior design" id="cpDesign" loading="eager" decoding="async"><div class="cp-grid"></div></div>
     <span class="cp-tag l">FULL COLOUR</span><span class="cp-tag r">BLACK &amp; WHITE</span>
     <div class="cp-line"><i>‹ ›</i></div>
-    <input type="range" min="0" max="100" value="0" id="cpRange" aria-label="Drag to reveal full colour">
+    <input type="range" min="0" max="100" value="50" id="cpRange" aria-label="Drag to reveal full colour">
   </div>
   <div class="cp-tabs" id="cpTabs">
     <button class="on" data-k="D06">2D Floor Plan</button>
@@ -7680,8 +7680,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #55BF
       colour.alt=item.label+' in full colour';
       box.style.setProperty('--cp-ratio',
         probe.naturalWidth+' / '+probe.naturalHeight);
-      range.value='0';
-      box.style.setProperty('--x','0%');
+      range.value='50';
+      box.style.setProperty('--x','50%');
       box.setAttribute('aria-busy','false');
     };
     probe.onerror=function(){
