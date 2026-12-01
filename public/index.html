@@ -165,10 +165,9 @@ section{padding:clamp(70px,9vw,130px) 0}
 .journey-intro h2 em{font-style:normal;color:#8bc9e5}
 .journey-intro p,.next-film-intro p{max-width:620px;margin:0 auto;color:#c5cbd1;font-size:14px;line-height:1.7}
 .project-journey{padding:0;margin:0;background:#050505;overflow:hidden}
-.pj-video-frame{width:100%;height:auto;min-height:0;margin:0;position:relative;overflow:hidden;background:transparent;line-height:0}
-.pj-video-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center;background:transparent}
-@media(max-width:700px){.pj-video-frame{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important}.pj-video-frame video{width:100%!important;height:auto!important;aspect-ratio:9/16!important;object-fit:cover!important;object-position:center!important}}
-@media(prefers-reduced-motion:reduce){.pj-video-frame video{animation:none}}
+.pj-video-frame{width:min(100%,430px);height:auto;margin:0 auto;position:relative;overflow:hidden;background:#050505;line-height:0}
+.pj-video-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;object-position:center;background:#050505}
+@media(max-width:700px){.pj-video-frame{width:100%;max-width:none;margin:0}.pj-video-frame video{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}}
 @media(prefers-reduced-motion:reduce){.pj-video-frame video{animation:none}}
 .trust-video video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:700px){.trust-video{height:100svh;min-height:420px;margin-bottom:36px}}
@@ -3436,6 +3435,8 @@ footer .footer-brand-image {
 
 
 
+
+
 <!-- UlooQ 15-PAGE BOOK SWIPE SECTION START -->
 <section id="ulooq-book-showcase" aria-label="UlooQ interior digital project book">
 <style>
@@ -3504,8 +3505,8 @@ footer .footer-brand-image {
   margin:0 auto;
   padding:0;
   overflow:visible;
-  perspective:1800px;
-  transform-style:preserve-3d;
+  perspective:none;
+  transform-style:flat;
 }
 #ulooq-book-showcase .ub-cover{
   position:relative;
@@ -3689,12 +3690,14 @@ footer .footer-brand-image {
   margin:0;
   overflow:visible;
   transform-origin:left center;
-  transform-style:preserve-3d;
-  backface-visibility:hidden;
+  transform-style:flat;
+  backface-visibility:visible;
 }
 #ulooq-book-showcase .ub-page.active{
   display:block;
-  animation:ubV8PageTurn .48s cubic-bezier(.2,.72,.18,1) both;
+  animation:ubModernPageReveal .32s cubic-bezier(.2,.7,.2,1) both!important;
+  filter:none!important;
+  will-change:opacity,transform;
 }
 #ulooq-book-showcase .ub-page img{
   display:block;
@@ -3704,11 +3707,13 @@ footer .footer-brand-image {
   margin:0;
   object-fit:contain;
   background:#fff;
+  transform:none!important;
+  filter:none!important;
+  will-change:auto;
 }
-@keyframes ubV8PageTurn{
-  0%{opacity:.55;transform:perspective(1300px) rotateY(-12deg) translateX(5px);filter:brightness(.94)}
-  65%{opacity:1;transform:perspective(1300px) rotateY(2deg);filter:brightness(1.01)}
-  100%{opacity:1;transform:perspective(1300px) rotateY(0);filter:brightness(1)}
+@keyframes ubModernPageReveal{
+  0%{opacity:.35;transform:translate3d(0,5px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
 }
 #ulooq-book-showcase .ub-controls{
   display:flex;
@@ -4054,6 +4059,87 @@ body.ub-book-reading a.wa{
   </div>
 </section>
 
+<!-- PROJECT JOURNEY INTRO -->
+<section class="journey-intro">
+  <span>THE JOURNEY OF DESIGN</span>
+  <h2>Ideas Into <em>Inspiration.</em></h2>
+  <p>Explore the details, craftsmanship and transformations behind every thoughtfully designed space.</p>
+</section>
+
+<!-- OPTIMIZED FULL PROJECT VIDEO -->
+<section class="project-journey" id="projectJourney">
+  <div class="pj-video-frame">
+    <video id="pjJourneyVideo" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-label="UlooQ interior project journey">
+      <source data-src="assets/ideas-into-inspiration.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+<script>
+(function(){
+  'use strict';
+  const v=document.getElementById('pjJourneyVideo');
+  const sec=document.getElementById('projectJourney');
+  if(!v||!sec)return;
+
+  v.muted=true;
+  v.defaultMuted=true;
+  v.playsInline=true;
+
+  let loaded=false;
+  let visible=false;
+
+  function loadVideo(){
+    if(loaded)return;
+    const source=v.querySelector('source[data-src]');
+    if(!source)return;
+    source.setAttribute('src',source.getAttribute('data-src'));
+    source.removeAttribute('data-src');
+    loaded=true;
+    v.load();
+  }
+
+  function playVideo(){
+    if(!loaded||!visible||document.hidden)return;
+    const p=v.play();
+    if(p&&p.catch)p.catch(function(){});
+  }
+
+  function pauseVideo(){
+    if(!v.paused)v.pause();
+  }
+
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          visible=true;
+          loadVideo();
+          if(v.readyState>=2)playVideo();
+          else v.addEventListener('canplay',playVideo,{once:true});
+        }else{
+          visible=false;
+          pauseVideo();
+        }
+      });
+    },{rootMargin:'250px 0px',threshold:0});
+    observer.observe(sec);
+  }else{
+    visible=true;
+    loadVideo();
+    v.addEventListener('canplay',playVideo,{once:true});
+  }
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)pauseVideo();
+    else if(visible)playVideo();
+  });
+
+  window.addEventListener('pageshow',function(){
+    if(visible)playVideo();
+  });
+})();
+</script>
+
 <!-- PLAN -> 3D -> FINISHED -->
 <section class="fy2" id="plan" aria-label="From plan to finished room">
   <div class="f2-st" id="f2St">
@@ -4208,87 +4294,6 @@ body.ub-book-reading a.wa{
     <div class="as-bar"><i></i></div>
   </div>
 </section>
-
-<!-- PROJECT JOURNEY INTRO -->
-<section class="journey-intro">
-  <span>THE JOURNEY OF DESIGN</span>
-  <h2>Ideas Into <em>Inspiration.</em></h2>
-  <p>Explore the details, craftsmanship and transformations behind every thoughtfully designed space.</p>
-</section>
-
-<!-- OPTIMIZED FULL PROJECT VIDEO -->
-<section class="project-journey" id="projectJourney">
-  <div class="pj-video-frame">
-    <video id="pjJourneyVideo" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-label="UlooQ interior project journey">
-      <source data-src="assets/ideas-into-inspiration.mp4" type="video/mp4">
-    </video>
-  </div>
-</section>
-<script>
-(function(){
-  'use strict';
-  const v=document.getElementById('pjJourneyVideo');
-  const sec=document.getElementById('projectJourney');
-  if(!v||!sec)return;
-
-  v.muted=true;
-  v.defaultMuted=true;
-  v.playsInline=true;
-
-  let loaded=false;
-  let visible=false;
-
-  function loadVideo(){
-    if(loaded)return;
-    const source=v.querySelector('source[data-src]');
-    if(!source)return;
-    source.setAttribute('src',source.getAttribute('data-src'));
-    source.removeAttribute('data-src');
-    loaded=true;
-    v.load();
-  }
-
-  function playVideo(){
-    if(!loaded||!visible||document.hidden)return;
-    const p=v.play();
-    if(p&&p.catch)p.catch(function(){});
-  }
-
-  function pauseVideo(){
-    if(!v.paused)v.pause();
-  }
-
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          visible=true;
-          loadVideo();
-          if(v.readyState>=2)playVideo();
-          else v.addEventListener('canplay',playVideo,{once:true});
-        }else{
-          visible=false;
-          pauseVideo();
-        }
-      });
-    },{rootMargin:'250px 0px',threshold:0});
-    observer.observe(sec);
-  }else{
-    visible=true;
-    loadVideo();
-    v.addEventListener('canplay',playVideo,{once:true});
-  }
-
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden)pauseVideo();
-    else if(visible)playVideo();
-  });
-
-  window.addEventListener('pageshow',function(){
-    if(visible)playVideo();
-  });
-})();
-</script>
 
 <section class="next-film-intro">
   <span>DISCOVER OUR HOME PROJECTS</span>
