@@ -40,7 +40,8 @@ jobs:
               except (UnicodeDecodeError, OSError):
                   continue
 
-              s = s.replace("/assets/", "assets/")
+              if len(p.relative_to(root).parts) == 1:
+                s = s.replace("/assets/", "assets/")
               s = s.replace("/ulook-floating-icons-v2.js", "ulook-floating-icons-v2.js")
               s = s.replace("https://ulook-interior.web.app/", "https://gamermanoj7-create.github.io/ulook-interior.com/")
               s = s.replace("https://www.ulook.in/", "https://gamermanoj7-create.github.io/ulook-interior.com/")
