@@ -19,7 +19,7 @@
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
-      gap: 20px !important;
+      gap: 10px !important;
       padding: 0 !important;
       margin: 0 !important;
       background: transparent !important;
@@ -28,10 +28,10 @@
     }
     #ulook-contact-buttons-clean a {
       display: block !important;
-      width: 56px !important;
-      height: 56px !important;
-      min-width: 56px !important;
-      min-height: 56px !important;
+      width: 60px !important;
+      height: 60px !important;
+      min-width: 60px !important;
+      min-height: 60px !important;
       padding: 0 !important;
       margin: 0 !important;
       border: 0 !important;
@@ -63,10 +63,10 @@
     }
     @media (max-width: 380px) {
       #ulook-contact-buttons-clean a {
-        width: 52px !important;
-        height: 52px !important;
-        min-width: 52px !important;
-        min-height: 52px !important;
+        width: 56px !important;
+        height: 56px !important;
+        min-width: 56px !important;
+        min-height: 56px !important;
       }
     }
     @media (prefers-reduced-motion: reduce) {
